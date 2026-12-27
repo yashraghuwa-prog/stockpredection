@@ -1,8 +1,22 @@
 import pandas as pd
+import yfinance as yf
 
-toy = pd.DataFrame(
-    {"Close": [100, None, 105], "Volume": [500, 700, None]},
-    index=["Mon", "Tue", "Wed"],
-)
+df= yf.download("RELIANCE.NS",period ="10y",auto_adjust=True)
+df.columns=df.columns.get_level_values(0)
 
-print(toy.head(2))
+df.dropna(inplace=True)
+
+df["Return"]=df["Close"].pct_change()
+
+print(df.head())
+
+df.dropna(inplace=True)
+
+print(df.shape)
+print(df.isnull().sum())
+
+df.to_csv("reliance.csv",index=True)
+
+
+
+
