@@ -25,3 +25,31 @@ short_pages = sum(
 )
 
 print("Pages with less than 100 characters:", short_pages)
+
+
+import json
+def chunk_text(text,size=1000,overlap=200):
+    chunks=[]
+    start=0
+    while start<len(text):
+        chunks.append(text[start:start+size])
+
+        start+=size-overlap
+
+    return chunks
+all_chunks=[]
+
+for page in pages:
+    page_chunks=chunk_text(page["text"])
+
+    for chunk in page_chunks:
+        if chunk.strip():
+            all_chunks.append({
+                "page":page["page"],
+                "text":chunk
+            })
+
+print("total chunks:",len(all_chunks))
+with open("chunks.json","w") as f:
+    json.dump(all_chunks,f,indent=2)
+
