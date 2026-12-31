@@ -46,6 +46,8 @@ model = keras.Sequential([
 model.compile(optimizer="adam",loss="mse")
 model.fit(X_train,Y_train,epochs=20,batch_size=32)
 
+model.save("lstm.keras")
+
 
 import matplotlib.pyplot as plt
 from sklearn.metrics import mean_squared_error
