@@ -1,7 +1,9 @@
 import pandas as pd
 from sqlalchemy import create_engine
+import os
 
-engine=create_engine("postgresql+psycopg2://localhost/stocks")
+
+engine = create_engine(os.getenv("DATABASE_URL", "postgresql+psycopg2://localhost/stocks"))
 df= pd.read_csv("reliance.csv",parse_dates=["Date"])
 df.to_sql(
     name="prices",
